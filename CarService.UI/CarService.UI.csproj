@@ -1,0 +1,29 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows10.0.17763.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.11">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.1" />
+    <PackageReference Include="OxyPlot.Wpf" Version="2.2.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CarService.Data.InMemory\CarService.Data.InMemory.csproj" />
+    <ProjectReference Include="..\CarService.Data.Interfaces\CarService.Data.Interfaces.csproj" />
+    <ProjectReference Include="..\CarService.Data.SqlServer\CarService.Data.SqlServer.csproj" />
+    <ProjectReference Include="..\CarService.Domain\CarService.Domain.csproj" />
+    <ProjectReference Include="..\CarService.Services\CarService.Services.csproj" />
+  </ItemGroup>
+
+</Project>

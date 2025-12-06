@@ -1,0 +1,95 @@
+﻿<Window x:Class="CarService.UI.AddRepairAppWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CarService.UI"
+        xmlns:converters="clr-namespace:CarService.UI.Converters"
+        mc:Ignorable="d"
+        Style="{StaticResource StyleWindow}"
+        Title="CarServise.AddOrChangeRepairAppWindow"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <converters:RepairApplicationStatusConverter x:Key="statusConverter"/>
+    </Window.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="2"
+              >
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Column="0" Grid.Row="0"
+                       Text="Имя клиента:"/>
+            <TextBox Grid.Column="1" Grid.Row="0" x:Name="ClientFirstNameTextBox"
+                     Text="{Binding ClientFirstName, Mode=OneTime}"/>
+            <TextBlock Grid.Column="0" Grid.Row="1"
+                       Text="Фамилия клиента:"/>
+            <TextBox Grid.Column="1" Grid.Row="1" 
+                     Text="{Binding ClientLastName, Mode=OneTime}" x:Name="ClientLastNameTextBox"/>
+            <TextBlock Grid.Column="0" Grid.Row="2"
+                       Text="Отчество клиента:"/>
+            <TextBox Grid.Column="1" Grid.Row="2" 
+                     Text="{Binding ClientPatronymic, Mode=OneTime}" x:Name="ClientPatronymicTextBox"/>
+            <TextBlock Grid.Column="0" Grid.Row="3"
+                       Text="Описание проблемы:"/>
+            <TextBox Grid.Column="1" Grid.Row="3" TextWrapping="Wrap" MaxHeight="600"
+                     Text="{Binding DescriptionOfTheProblem, Mode=OneTime}" x:Name="DescriptionOfTheProblemTextBox"/>
+            <TextBlock Grid.Column="0" Grid.Row="4"
+                       Text="Модель машины:"/>
+            <TextBox Grid.Column="1" Grid.Row="4" TextWrapping="Wrap" MaxHeight="600"
+                     Text="{Binding CarModel, Mode=OneTime}" x:Name="CarModelTextBox"/>
+            <TextBlock Grid.Column="0" Grid.Row="5"
+                       Text="Ответственный автомеханик:"/>
+            <ComboBox Grid.Column="1" Grid.Row="5"
+                      SelectedValue="{Binding AutoMechanic, Mode=OneTime}"
+                      x:Name="MehanicComboBox"
+/>
+            <TextBlock Grid.Column="0" Grid.Row="6"
+                       Text="ID заявки:"/>
+            <TextBox Grid.Column="1" Grid.Row="6" IsReadOnly="True"
+                     Text="{Binding ID, Mode=OneTime}" x:Name="RepairApplicationIDTextBox"/>
+            <TextBlock Grid.Column="0" Grid.Row="7"
+                       Text="Статус заявки:"/>
+            <ComboBox Grid.Column="1" Grid.Row="7" 
+                      SelectedValue="{Binding StatusApplication}"
+                      x:Name="StatusRepairApplicationComboBox">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Converter={StaticResource statusConverter}, Mode=OneTime}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+        </Grid>
+
+        <Button Grid.Column="0" Grid.Row="1"
+                x:Name="SaveRepairApplicationButton"
+                Content="Сохранить"
+                Click="SaveRepairApplicationButton_Click"/>
+        <Button Grid.Column="1" Grid.Row="1"
+                x:Name="CanselAddOrChangeRepairApplicationButton"
+                Content="Отмена"
+                Click="CanselAddOrChangeRepairApplicationButton_Click"/>
+    </Grid>
+
+    
+</Window>
